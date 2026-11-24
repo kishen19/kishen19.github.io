@@ -46,13 +46,28 @@ def ordered_publications(publications=None):
     return sorted(data("publications.json") if publications is None else publications, key=publication_sort_key)
 
 
+def website_group(pub):
+    if pub["category"] == "under_submission":
+        # Older arXiv entries used this category before preprints had their own.
+        return "Preprints" if pub.get("venue") == "arXiv" else "Under Submission"
+    return "Preprints" if pub["category"] == "preprint" else "Conference and journal papers"
+
+
+def website_groups(publications):
+    groups = {name: [] for name in ("Under Submission", "Conference and journal papers", "Preprints")}
+    for pub in ordered_publications(publications):
+        groups[website_group(pub)].append(pub)
+    return {name: papers for name, papers in groups.items() if papers}
+
+
 def publication(pub, number=None):
     category = pub["category"]
-    kind = {"conference": "Conference or workshop", "journal": "Journal", "under_submission": "Work in progress"}[category]
+    kind = {"conference": "Conference or workshop", "journal": "Journal", "preprint": "Preprint", "under_submission": "Work in progress"}[category]
     venue = pub.get("venue") or "Under Submission"
-    year = f' <span class="pub-year">{pub["year"]}</span>' if pub.get("year") else ""
+    preprint = website_group(pub) == "Preprints"
+    year = f' <span class="pub-year">{pub["year"]}</span>' if pub.get("year") and not preprint else ""
     status = ' <span class="pub-status">to appear</span>' if pub.get("status") == "to_appear" else ""
-    if pub.get("status") == "under_submission":
+    if pub.get("status") == "under_submission" and not preprint:
         status = '<p class="pub-submission">Under Submission</p>'
     names = ", ".join(f'<strong>{safe(n)}</strong>' if n == SELF else safe(n) for n in pub["authors"])
     links = [anchor(link["url"], link["label"]) for link in pub.get("links", []) if link.get("url")]
@@ -62,8 +77,17 @@ def publication(pub, number=None):
     award = f'<p class="pub-award">{safe(pub["award"])}</p>' if pub.get("award") else ""
     return f'''<li class="publication {category}" id="{safe(pub['id'])}">
   <div class="pub-meta"><div class="pub-venue-line"><span class="sr-only">{kind}: </span><span class="pub-venue"><span class="kind-marker" aria-hidden="true"></span>{safe(venue)}</span>{year}</div>{status}{award}</div>
-  <div class="pub-copy"><h3>{safe(pub['title'])}</h3><p class="pub-authors">{names}</p><div class="pub-resources">{' '.join(links)}</div></div>
+  <div class="pub-copy"><h4>{safe(pub['title'])}</h4><p class="pub-authors">{names}</p><div class="pub-resources">{' '.join(links)}</div></div>
 </li>'''
+
+
+def render_publications(publications):
+    sections = []
+    for heading, papers in website_groups(publications).items():
+        items = "\n".join(publication(pub) for pub in papers)
+        sections.append(f'<div class="publication-group"><h3>{heading}</h3>\n'
+                        f'<ol class="publication-list" data-layout="margin">\n{items}\n</ol></div>')
+    return "\n".join(sections)
 
 
 def render(template, target, replacements):
@@ -80,28 +104,55 @@ def tex_escape(text):
     return "".join(replacements.get(c, c) for c in str(text))
 
 
-def cv_publications(publications):
-    lines = ["% Generated from content/publications.json. Edit that file instead.", r"\makerubrichead{Publications}", r"\begingroup\small", r"\begin{enumerate}", r"\setlength{\itemsep}{1.05ex}", r"\setlength{\parskip}{0pt}"]
+def cv_groups(publications):
+    groups = {name: [] for name in ("Forthcoming Papers", "Publications", "Preprints", "Manuscripts")}
     for pub in publications:
-        if pub.get("cv", True) is False:
+        if pub.get("cv") is False:
             continue
-        resources = pub.get("links", [])
-        destination = next((link["url"] for link in resources if link["label"] == "DOI"), next((link["url"] for link in resources if link["label"] == "arXiv"), None))
-        if not destination and resources:
-            destination = resources[0]["url"]
-        if destination and not urlparse(destination).scheme:
-            destination = SITE_URL + (ROOT / destination).resolve().relative_to(ROOT).as_posix()
-        title = tex_escape(pub["title"])
-        if destination:
-            title = r"\href{" + destination.replace("%", r"\%") + "}{" + title + "}"
-        venue = tex_escape(pub.get("venue") or "Under Submission")
-        year = " " + str(pub["year"]) if pub.get("year") else ""
-        status = {"to_appear": " (to appear)", "under_submission": " (Under Submission)"}.get(pub.get("status"), "")
-        names = ", ".join(r"\textcolor{SwishLineColour}{\textbf{" + tex_escape(name) + "}}" if name == SELF else tex_escape(name) for name in pub["authors"])
-        lines.extend([r"\item \textbf{" + title + r"}\par\nopagebreak", names + r"\par\nopagebreak", r"{\footnotesize\emph{" + venue + year + status + "}}"])
-        if pub.get("award"):
-            lines.append(r"\quad\textcolor{SwishLineColour}{\textbf{" + tex_escape(pub["award"]) + "}}")
-    lines.extend([r"\end{enumerate}", r"\endgroup"])
+        if pub.get("status") == "to_appear":
+            heading = "Forthcoming Papers"
+        elif pub.get("category") == "preprint" or pub.get("venue") == "arXiv":
+            heading = "Preprints"
+        elif pub.get("category") == "under_submission":
+            heading = "Manuscripts"
+        else:
+            heading = "Publications"
+        groups[heading].append(pub)
+    # Same-month ties retain a predictable alphabetical order independent of the homepage.
+    for papers in groups.values():
+        papers.sort(key=lambda p: p["title"].casefold())
+        papers.sort(key=lambda p: p.get("cv_date") or str(p.get("year") or ""), reverse=True)
+    return {heading: papers for heading, papers in groups.items() if papers}
+
+
+def cv_citation(pub):
+    resources = pub.get("links", [])
+    destination = next((link["url"] for link in resources if link["label"] == "DOI"), next((link["url"] for link in resources if link["label"] == "arXiv"), None))
+    if not destination and resources:
+        destination = resources[0]["url"]
+    if destination and not urlparse(destination).scheme:
+        destination = SITE_URL + (ROOT / destination).resolve().relative_to(ROOT).as_posix()
+    title = tex_escape(pub["title"])
+    if destination:
+        title = r"\href{" + destination.replace("%", r"\%") + "}{" + title + "}"
+    venue = tex_escape(pub.get("venue") or "Under Submission")
+    year = " " + str(pub["year"]) if pub.get("year") else ""
+    status = " (to appear)" if pub.get("status") == "to_appear" else ""
+    names = ", ".join(r"\textcolor{SwishLineColour}{\textbf{" + tex_escape(name) + "}}" if name == SELF else tex_escape(name) for name in pub["authors"])
+    lines = [r"\item \textbf{" + title + r"}\par\nopagebreak", names + r"\par\nopagebreak", r"{\footnotesize\emph{" + venue + year + status + "}}"]
+    if pub.get("award"):
+        lines.append(r"\quad\textcolor{SwishLineColour}{\textbf{" + tex_escape(pub["award"]) + "}}")
+    return lines
+
+
+def cv_publications(publications):
+    lines = ["% Generated from content/publications.json. Edit that file instead."]
+    for heading, papers in cv_groups(publications).items():
+        lines.extend([r"\makerubrichead{" + heading + "}", r"\begingroup\small", r"\begin{enumerate}",
+                      r"\setlength{\itemsep}{1.05ex}", r"\setlength{\parskip}{0pt}"])
+        for pub in papers:
+            lines.extend(cv_citation(pub))
+        lines.extend([r"\end{enumerate}", r"\endgroup"])
     return "\n".join(lines) + "\n"
 
 
@@ -151,7 +202,7 @@ def main():
     replacements = {
         "ABOUT": (ROOT / "content/about.html").read_text(encoding="utf-8"),
         "INTERESTS": (ROOT / "content/research.html").read_text(encoding="utf-8"),
-        "PUBLICATIONS": "\n".join(publication(pub) for pub in pubs),
+        "PUBLICATIONS": render_publications(pubs),
         "NEWS": render_news(data("news.json")) if profile.get("show_news") else "",
         "PORTRAIT": safe(profile["portrait"]),
         "HERO_IMAGE": safe(profile["hero_image"]),

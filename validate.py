@@ -9,7 +9,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
-from build import CV_OUTPUT, cv_fingerprint, publication_sort_key
+from build import CV_OUTPUT, cv_fingerprint, website_groups
 from news import news_records
 
 ROOT = Path(__file__).resolve().parent
@@ -69,7 +69,7 @@ def main():
                 if fragment not in Page(resolved).ids:
                     errors.append(f"Missing anchor in {page.path.name}: {target}")
     publications = json.loads((ROOT / "content/publications.json").read_text())
-    expected = [p["id"] for p in sorted(publications, key=publication_sort_key)]
+    expected = [p["id"] for group in website_groups(publications).values() for p in group]
     if pages[0].publications != expected:
         errors.append("The homepage publication list does not match the shared source and its order")
     if len(expected) != len(set(expected)):
@@ -78,13 +78,15 @@ def main():
     if len(orders) != len(set(orders)):
         errors.append("Publication order values must be unique")
     for p in publications:
-        if p["category"] not in ("conference", "journal", "under_submission"):
+        if "cv_date" in p and not re.fullmatch(r"[0-9]{4}-(?:0[1-9]|1[0-2])", str(p["cv_date"])):
+            errors.append(f"Invalid CV month (use YYYY-MM): {p['id']}")
+        if p["category"] not in ("conference", "journal", "under_submission", "preprint"):
             errors.append(f"Unknown publication category: {p['id']}")
         if not p.get("title") or not p.get("authors"):
             errors.append(f"Incomplete publication: {p['id']}")
         if p.get("status") not in (None, "to_appear", "under_submission"):
             errors.append(f"Unknown publication status: {p['id']}")
-        if p.get("status") == "under_submission" and p["category"] != "under_submission":
+        if p.get("status") == "under_submission" and p["category"] not in ("under_submission", "preprint"):
             errors.append(f"Submission badge on a published/accepted entry: {p['id']}")
         if not p.get("year") and (p["category"] != "under_submission" or any(link["label"] == "arXiv" for link in p.get("links", []))):
             errors.append(f"Published, accepted, and arXiv entries need a year: {p['id']}")

@@ -5,6 +5,11 @@
   },
   "items": [
   {
+    "id": "ebay-erupt-grant",
+    "date": "2026-11",
+    "text": "We received a $100,000 eBay eRUPT grant for research on adaptive, AI-assisted query planning."
+  },
+  {
     "id": "vecdb-presentation",
     "date": "2026-09",
     "text": "I will be presenting a poster on [MV-IVF](#mv-ivf), a native inverted-file indexing approach for multi-vector retrieval, at the [VecDB 2026 workshop](https://vecdb-ws.github.io/vldb2026/papers.html) in Boston."

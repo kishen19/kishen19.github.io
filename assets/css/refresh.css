@@ -98,7 +98,8 @@ h2 > span, .personal-intro h1 > span, .writing-main h1 > span { color: var(--gre
 .publications-heading > a { font-size: .88rem; white-space: nowrap; }
 .kind-marker { display: inline-block; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 .journal .kind-marker, .kind-marker.journal { background: var(--journal); border-radius: 0; transform: rotate(45deg); }
-.under_submission .kind-marker, .kind-marker.under_submission { background: transparent; border: 1.5px solid var(--wip); width: 9px; height: 9px; }
+.under_submission .kind-marker, .preprint .kind-marker, .kind-marker.under_submission { background: transparent; border: 1.5px solid var(--wip); width: 9px; height: 9px; }
+.publication-group > h3 { margin: 28px 0 0; color: var(--green); font: 600 1.35rem/1.35 var(--sans); }
 .publication-list { list-style: none; margin: 0; padding: 0; }
 .publication { display: grid; grid-template-columns: 150px minmax(0,1fr); column-gap: 28px; padding: 22px 0 23px; border-bottom: 1px solid var(--line); }
 .pub-meta { padding-top: 3px; font-size: .9375rem; line-height: 1.45; }
@@ -106,11 +107,11 @@ h2 > span, .personal-intro h1 > span, .writing-main h1 > span { color: var(--gre
 .pub-venue .kind-marker { vertical-align: middle; margin-right: 8px; }
 .pub-venue { color: var(--green); font-weight: 650; }
 .journal .pub-venue { color: var(--journal); }
-.under_submission .pub-venue { color: var(--wip); }
+.under_submission .pub-venue, .preprint .pub-venue { color: var(--wip); }
 .pub-year { color: var(--muted); font-size: .875rem; }
 .pub-status { display: block; color: var(--muted); font-size: .8125rem; }
 .pub-copy { min-width: 0; }
-.pub-copy h3 { margin: 0 0 6px; font: 600 1.14rem/1.35 var(--sans); letter-spacing: -.015em; text-wrap: pretty; }
+.pub-copy h4 { margin: 0 0 6px; font: 600 1.14rem/1.35 var(--sans); letter-spacing: -.015em; text-wrap: pretty; }
 .pub-authors { margin-bottom: 8px; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
 .pub-authors strong { color: var(--ink); font-weight: 600; }
 .pub-resources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 18px; line-height: 1.4; }
@@ -196,7 +197,7 @@ h2 > span, .personal-intro h1 > span, .writing-main h1 > span { color: var(--gre
   .publication { grid-template-columns: 1fr; gap: 8px; padding-block: 21px; }
   .pub-meta { padding-top: 0; }
   .pub-award, .pub-submission { margin-top: 8px; }
-  .pub-copy h3 { font-size: 1.1rem; }
+  .pub-copy h4 { font-size: 1.1rem; }
   .pub-authors { font-size: .9375rem; }
   .pub-resources { gap: 8px 18px; }
   .contact-inner { grid-template-columns: 1fr; gap: 44px; padding-top: 0; padding-bottom: 35px; }

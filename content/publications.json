@@ -1,6 +1,19 @@
 [
   {
+    "id": "batch-dynamic-coreness",
+    "cv_date": "2026-11",
+    "order": 21,
+    "category": "preprint",
+    "title": "Batch-Dynamic Coreness and Applications with Logarithmic Work via Balanced Pressures",
+    "authors": ["Quinten De Man", "Laxman Dhulipala", "Kishen N Gowda", "Zhongqi Wang"],
+    "venue": "arXiv",
+    "year": 2026,
+    "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2611.24905"}],
+    "source": "arXiv:2611.24905, posted November 18, 2026"
+  },
+  {
     "id": "ultrakmeans",
+    "cv_date": "2027-03",
     "order": 20,
     "category": "conference",
     "title": "UltraKMeans: Fully Scalable and High Quality k-means",
@@ -12,6 +25,7 @@
   },
   {
     "id": "mv-ivf",
+    "cv_date": "2026-08",
     "order": 19,
     "category": "conference",
     "title": "MV-IVF: Multi-Vector Retrieval via Multi-Vector Clustering",
@@ -32,6 +46,7 @@
   },
   {
     "id": "low-outdegree",
+    "cv_date": "2027-01",
     "order": 18,
     "category": "conference",
     "title": "Faster Parallel Batch-Dynamic Algorithms for Low Out-Degree Orientation",
@@ -44,6 +59,7 @@
   },
   {
     "id": "set-cover-exponential-clocks",
+    "cv_date": "2027-03",
     "order": 17,
     "category": "journal",
     "title": "Improved rounding algorithms for set cover via exponential clocks",
@@ -55,6 +71,7 @@
   },
   {
     "id": "golden-barrier-journal",
+    "cv_date": "2026-05",
     "order": 16,
     "category": "journal",
     "title": "Improved Bi-point Rounding Algorithms and a Golden Barrier for k-Median",
@@ -66,6 +83,7 @@
   },
   {
     "id": "ef1",
+    "cv_date": "2026-12",
     "order": 15,
     "category": "conference",
     "title": "Improved Parallel Algorithms for EF1 Allocations",
@@ -78,8 +96,9 @@
   },
   {
     "id": "chamfer-linkage",
+    "cv_date": "2026-02",
     "order": 14,
-    "category": "under_submission",
+    "category": "preprint",
     "title": "Chamfer-Linkage for Hierarchical Agglomerative Clustering",
     "authors": ["Kishen N Gowda", "Willem Fletcher", "MohammadHossein Bateni", "Laxman Dhulipala", "D Ellis Hershkowitz", "Rajesh Jayaram", "Jakub Łącki"],
     "venue": "arXiv",
@@ -89,6 +108,7 @@
   },
   {
     "id": "ufo-trees",
+    "cv_date": "2026-01",
     "order": 13,
     "category": "conference",
     "title": "UFO Trees: Practical and Provably-Efficient Parallel Batch-Dynamic Trees",
@@ -103,8 +123,9 @@
   },
   {
     "id": "parallel-hac-low-dimensions",
+    "cv_date": "2025-07",
     "order": 12,
-    "category": "under_submission",
+    "category": "preprint",
     "title": "Parallel Hierarchical Agglomerative Clustering in Low Dimensions",
     "authors": ["MohammadHossein Bateni", "Laxman Dhulipala", "Willem Fletcher", "Kishen N Gowda", "D Ellis Hershkowitz", "Rajesh Jayaram", "Jakub Łącki"],
     "venue": "arXiv",
@@ -117,6 +138,7 @@
   },
   {
     "id": "dynamic-single-linkage",
+    "cv_date": "2025-07",
     "order": 11,
     "category": "conference",
     "title": "Fully-Dynamic Parallel Algorithms for Single-Linkage Clustering",
@@ -133,6 +155,7 @@
   },
   {
     "id": "centroid-linkage",
+    "cv_date": "2024-12",
     "order": 10,
     "category": "conference",
     "title": "Efficient Centroid-Linkage Clustering",
@@ -150,6 +173,7 @@
   },
   {
     "id": "hard-to-hac",
+    "cv_date": "2024-07",
     "order": 9,
     "category": "conference",
     "title": "It's Hard to HAC with Average Linkage!",
@@ -166,6 +190,7 @@
   },
   {
     "id": "parsld",
+    "cv_date": "2024-06",
     "order": 8,
     "category": "conference",
     "title": "Optimal Parallel Algorithms for Dendrogram Computation and Single-Linkage Clustering",
@@ -183,6 +208,7 @@
   },
   {
     "id": "fpt-forest-journal",
+    "cv_date": "2024-01",
     "order": 7,
     "category": "journal",
     "title": "Improved FPT Algorithms for Deletion to Forest-like Structures",
@@ -196,6 +222,7 @@
   },
   {
     "id": "socially-fair-clustering",
+    "cv_date": "2023-09",
     "order": 6,
     "category": "conference",
     "title": "Socially Fair Center-based and Linear Subspace Clustering",
@@ -213,6 +240,7 @@
   },
   {
     "id": "golden-barrier",
+    "cv_date": "2023-01",
     "order": 5,
     "category": "conference",
     "title": "Improved Bi-point Rounding Algorithms and a Golden Barrier for k-Median",
@@ -229,6 +257,7 @@
   },
   {
     "id": "fpt-forest-conference",
+    "cv_date": "2020-12",
     "order": 4,
     "category": "conference",
     "title": "Improved FPT Algorithms for Deletion to Forest-like Structures",
@@ -246,6 +275,7 @@
   },
   {
     "id": "elections",
+    "cv_date": "2020-05",
     "order": 3,
     "category": "conference",
     "title": "A Parameterized Perspective on Attacking and Defending Elections",

@@ -11,113 +11,56 @@
 \WarningsOff[longtable]
 \WarningsOff[array]
 
-\usepackage{ifxetex,ifluatex}
-\newif\ifxetexorluatex
-\ifxetex
-  \xetexorluatextrue
-\else
-  \ifluatex
-    \xetexorluatextrue
-  \else
-    \xetexorluatexfalse
-  \fi
-\fi
-
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[p,swashQ]{cochineal}
+\RequirePackage{cabin}
+\RequirePackage{microtype}
 \RequirePackage{graphicx}
 \RequirePackage[hyphens]{url}
 \RequirePackage{babel}
-\raggedright
-
-\RequirePackage[fixed]{fontawesome5}
-
-\newcommand{\smallcaps}[1]{\textsc{\lowercase{#1}}}
-
-\RequirePackage[a4paper,nohead,nofoot,hmargin=2.25cm,vmargin=2cm]{geometry}
-\RequirePackage{relsize}
-\RequirePackage[dvipsnames,svgnames]{xcolor}
+\RequirePackage[headheight=12pt,headsep=7pt,footskip=20pt,left=1.8cm,right=1.8cm,top=1.6cm,bottom=1.7cm]{geometry}
 \RequirePackage{tikz}
-\usetikzlibrary{shapes,shadows}
+\RequirePackage{needspace}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\input{glyphtounicode}
+\pdfgentounicode=1
 
-\RequirePackage{comment}
-\definecolor{SwishLineColour}{HTML}{88AC0B}
-\definecolor{MarkerColour}{HTML}{B6073F}
+\definecolor{SwishLineColour}{HTML}{285F38}
+\definecolor{Ink}{HTML}{202521}
+\definecolor{Muted}{HTML}{505A52}
+\definecolor{MarkerColour}{HTML}{77832C}
+\AtBeginDocument{\color{Ink}\raggedright}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{Muted}Kishen N. Gowda}
+\fancyfoot[R]{\footnotesize\sffamily\color{Muted}\thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[R]{\footnotesize\sffamily\color{Muted}\thepage\ / \pageref{LastPage}}}
 
-% If you're not a researcher nor an academic, you probably don't need biblatex; delete this line.
 \RequirePackage{biblatex}
 \RequirePackage{csquotes}
-
-\RequirePackage{tikz}
-\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
-   \node[shape=circle,text=white,fill=MarkerColour!100!black,font=\sffamily\scriptsize\bfseries,inner sep=1pt,text height=1.35ex,minimum width=1.5em,text centered] (char) {#1};}}
-   
-\newcounter{bibitem}
-\AtBeginBibliography{\setcounter{bibitem}{1}}
-\iffieldformatundef{labelnumberwidth}{%
-  % if author-year style
-  \AtEveryBibitem{\makebox[2.5em][l]{\circled{\thebibitem}\stepcounter{bibitem}}}%
-}{%
-  % if numeric style
-  \DeclareFieldFormat{labelnumberwidth}{\makebox[2.5em][l]{\circled{\thebibitem}}}%
-  \setlength{\biblabelsep}{0pt}%
-  \AtEveryBibitem{\stepcounter{bibitem}}%
-}
 \AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
-
-% \renewcommand{\bibfont}{\small}
 \setlength{\bibitemsep}{1.5ex}
 \setlength{\bibhang}{2.5em}
-\RequirePackage{xpatch}
-\xpretofieldformat{doi}
-  {\textcolor{MarkerColour!80!black}{\scriptsize\faLink}}
-  {}{}
-\xpretofieldformat{url}
-  {\textcolor{MarkerColour!80!black}{\scriptsize\faLink}}
-  {}{}
-
+\renewcommand{\labelenumi}{\textcolor{MarkerColour}{\sffamily\small\arabic{enumi}.}}
 \headerscale{1}
-%\setlength{\headerspace}{6pt}
 \rubricfont{\Large\bfseries\sffamily}
 \setlength{\rubricspace}{2pt}
-%\setlength{\rubricafterspace}{-9pt}
 \setlength{\rubricafterspace}{-3pt}
-\setlength{\subrubricspace}{3pt}
-\setlength{\subrubricbeforespace}{4pt}
 \def\@@rubrichead#1{%
-  \begin{tikzpicture}[baseline]%\
-  \shade[left color=SwishLineColour!60!white, right color=white] rectangle (\@almosttextwidth,2.5pt);
-  \node[font={\@rubricfont},inner sep=0pt,text ragged,anchor=south west,text depth=.5ex,text height=1.5ex] at (1pt,2pt) {#1};
+  \begin{tikzpicture}[baseline]
+    \shade[left color=SwishLineColour,right color=white] (0,0) rectangle (\@almosttextwidth,1.7pt);
+    \node[font={\@rubricfont},text=Ink,inner sep=0pt,anchor=south west] at (0,3pt) {#1};
   \end{tikzpicture}%
-  \vspace\rubricspace%
 }
-\def\@@rubricheadpub#1#2{%
-  \begin{tikzpicture}[baseline]%\
-  \shade[left color=SwishLineColour!60!white, right color=white] rectangle (\@almosttextwidth,2.5pt);
-  \node[font={\@rubricfont},inner sep=0pt,text ragged,anchor=south west,text depth=.5ex,text height=1.5ex] at (1pt,2pt) {#1};
-  \node[font={\footnotesize},inner sep=0pt,text ragged,anchor=south east,text depth=.5ex,text height=1.5ex] at (469pt,2pt) {#2};
-  \end{tikzpicture}%
-  \vspace\rubricspace%
-}
-
-\subrubricfont{\large\bfseries\sffamily}
-\subrubricalignment{l}
-
-\newcommand{\makefield}[2]{\makebox[1.5em]{\color{MarkerColour!100!black}#1} \small#2\hspace{1.5em}}
-
-\keyalignment{r}
+\newcommand{\makerubrichead}[1]{\par\addvspace{8pt}\Needspace{5\baselineskip}\noindent\@@rubrichead{#1}\par\nobreak\smallskip}
 \rubricalignment{l}
-\renewcommand{\arraystretch}{1.25}
-\urlstyle{tt}
-
-\newcommand{\prefixmarker}[1]{\def\@prefixmarker{#1}}
-\def\@prefixmarker{\relscale{.9}\faBookmark}
-
-\prefix{%
-  \hspace*{-3.5ex}
-  \color{MarkerColour!100!black}\@prefixmarker%
-}
-
-\newcommand{\makerubrichead}[1]{\vskip\baselineskip\@@rubrichead{#1}}
-\newcommand{\makerubricheadpub}[2]{\vskip\baselineskip\@@rubricheadpub{#1}{#2}}
+\keyalignment{l}
+\prefix{}
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.20}
 
 \defbibheading{subbibliography}{\vskip\subrubricbeforespace{\@subrubricfont#1}\par}
 
@@ -150,40 +93,18 @@
   \iftoggle{boldname}{\textcolor{SwishLineColour}{\emph{#1}}}{#1}%
 }
 
-\makeatletter\let\mykeyfont\@keyfont\makeatother
 
-\makeatletter
-\def\@@subrubric#1{%
-\rule{0bp}{\@beforespace}%
-{\@subrubricfont#1}
-\@subrubricmark{#1}}
-\makeatother
+\RequirePackage[unicode,colorlinks=true,urlcolor=SwishLineColour,linkcolor=SwishLineColour]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Kishen N. Gowda -- Curriculum Vitae},pdfauthor={Kishen N. Gowda}}
 
-\RequirePackage[colorlinks=true,allcolors=black,breaklinks=true]{hyperref}
-\RequirePackage{array}
-
-% \entryright{<date>}{<first line left>}{<rest (optional)>}
+% Reserve a date column so long entry titles wrap cleanly.
+\newlength{\entrydatewidth}
 \newcommand{\entryright}[3]{%
   \entry*[]%
-  {%
-    \setlength{\parindent}{0pt}%
-    \noindent\makebox[\linewidth][l]{#2\hfill{\mykeyfont \sc #1}}%
-    \ifblank{#3}{}{%
-      \par
-      #3%
-    }%
-  }%
+  {\settowidth{\entrydatewidth}{{\small #1}}%
+   \noindent\begin{tabular}{@{}p{\dimexpr\linewidth-\entrydatewidth-1em\relax}@{\hspace{1em}}r@{}}%
+     #2 & {\small\color{Muted}#1}%
+   \end{tabular}%
+   \ifblank{#3}{}{\par #3}}%
 }
-
-\makeatletter
-% rubric with a custom prefix icon for all entries inside
-% usage: \begin{rubricicon}{<icon>}{<Rubric Title>} ... \end{rubricicon}
-\newenvironment{rubricicon}[2]{%
-  \begingroup
-  \def\@prefixmarker{#1}%
-  \begin{rubric}{#2}%
-}{%
-  \end{rubric}%
-  \endgroup
-}
-\makeatother

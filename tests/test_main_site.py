@@ -35,9 +35,10 @@ class MainSiteTests(unittest.TestCase):
         self.assertEqual(build.CV_OUTPUT.parent, build.ROOT / "assets/files")
 
     def test_cv_local_artifact_is_a_production_url(self):
-        pub = next(pub for pub in build.data("publications.json") if pub["id"] == "mv-ivf")
+        pub = {"title": "Example paper", "authors": ["Kishen N Gowda"],
+               "links": [{"label": "PDF", "url": "assets/files/publications/example.pdf"}]}
         text = build.cv_publications([pub])
-        self.assertIn("https://kishen19.github.io/assets/files/publications/mvivf.pdf", text)
+        self.assertIn("https://kishen19.github.io/assets/files/publications/example.pdf", text)
         self.assertNotIn("experimental/", text)
 
     def test_cv_exclusion_and_source_remain_explicit(self):
