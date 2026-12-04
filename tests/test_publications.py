@@ -4,66 +4,76 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from build import cv_groups, cv_publications, data, ordered_publications, publication, website_groups
+from build import cv_citation, cv_publications, data, ordered_publications, publication, render_publications
 
 
 class PublicationTests(unittest.TestCase):
-    def test_cv_uses_version_dates_independently_of_homepage_order(self):
+    def test_cv_uses_one_publication_list_in_the_same_order_as_the_homepage(self):
         papers = data("publications.json")
-        groups = cv_groups(papers)
-        self.assertEqual(list(groups), ["Forthcoming Papers", "Publications", "Preprints"])
-        self.assertEqual({p["id"] for group in groups.values() for p in group},
-                         {p["id"] for p in papers if p.get("cv", True)})
-        self.assertEqual([p["id"] for p in groups["Preprints"]],
-                         ["batch-dynamic-coreness", "chamfer-linkage", "parallel-hac-low-dimensions"])
-        self.assertNotIn("Under Submission", cv_publications(groups["Preprints"]))
-        expected = [p["id"] for p in groups["Publications"]]
-        self.assertLess(expected.index("golden-barrier-journal"), expected.index("golden-barrier"))
-        # The website's manual order and citation year can both disagree with appearance order.
-        entries = [{"title": title, "category": "conference", "year": year, "order": order, "cv_date": month}
-                   for title, year, order, month in [("A", 2027, 20, "2026-03"), ("B", 2026, 1, "2026-08")]]
-        self.assertEqual([p["title"] for p in cv_groups(entries)["Publications"]], ["B", "A"])
+        rendered = cv_publications(papers)
+        self.assertEqual(rendered.count(r"\begin{enumerate}"), 1)
+        self.assertIn(r"\makerubrichead{Publications}", rendered)
+        expected = [cv_citation(pub)[0] for pub in ordered_publications(papers) if pub.get("cv", True)]
+        self.assertEqual([line for line in rendered.splitlines() if line.startswith(r"\item ")], expected)
+        self.assertNotIn("Under Submission", rendered)
 
-    def test_unposted_first_then_year_then_manual_order(self):
+    def test_first_online_date_overrides_venue_year_and_cv_month(self):
         entries = [
-            {"id": "older-preprint", "category": "under_submission", "year": 2025, "order": 1},
-            {"id": "accepted", "category": "conference", "year": 2027, "order": 50},
-            {"id": "newer-preprint", "category": "under_submission", "year": 2026, "order": 30},
-            {"id": "same-year-journal", "category": "journal", "year": 2026, "order": 20},
-            {"id": "unposted", "category": "under_submission", "order": 999},
+            {"id": "older-preprint", "category": "preprint", "online_date": "2025-07-12", "year": 2025},
+            {"id": "accepted", "category": "conference", "online_date": "2026-02-01", "year": 2027, "status": "to_appear"},
+            {"id": "newer-preprint", "category": "preprint", "online_date": "2026-12-01", "year": 2026},
+            {"id": "journal", "category": "journal", "online_date": "2026-10-23", "cv_date": "2027-03", "year": 2027},
+            {"id": "unposted", "category": "conference", "cv_date": "2027-03", "year": 2027, "status": "to_appear"},
         ]
         self.assertEqual([p["id"] for p in ordered_publications(entries)], [
-            "unposted", "accepted", "newer-preprint", "same-year-journal", "older-preprint"
+            "newer-preprint", "journal", "accepted", "older-preprint", "unposted"
         ])
 
-    def test_preprint_omits_submission_badge_and_year(self):
+    def test_arxiv_preprint_omits_year_and_submission_badge(self):
         pub = next(p for p in data("publications.json") if p["id"] == "parallel-hac-low-dimensions")
-        rendered = publication(pub, 1)
+        rendered = publication(pub)
         self.assertEqual(pub["status"], "under_submission")
         self.assertNotIn("Under Submission", rendered)
         self.assertNotIn('class="pub-year"', rendered)
         self.assertIn('arXiv', rendered)
 
-    def test_website_groups_preprints_by_venue_status_not_artifact_links(self):
-        groups = website_groups(data("publications.json"))
-        self.assertEqual(list(groups), ["Conference and journal papers", "Preprints"])
-        self.assertEqual(groups["Preprints"][0]["id"], "batch-dynamic-coreness")
-        for pub in groups["Preprints"]:
-            self.assertNotIn('class="pub-year"', publication(pub))
-        accepted = next(p for p in groups["Conference and journal papers"] if p["id"] == "low-outdegree")
+    def test_paper_keeps_preprint_metadata_in_the_complete_list(self):
+        colpipnn = next(p for p in data("publications.json") if p["id"] == "colpipnn")
+        url = "https://arxiv.org/abs/2612.02602v1"
+        self.assertIn('aria-hidden="true"></span>Preprint</span>', publication(colpipnn))
+        self.assertIn(f'href="{url}"', publication(colpipnn))
+        self.assertIn('>arXiv</a>', publication(colpipnn))
+        cv_entry = cv_publications([colpipnn])
+        self.assertIn(r"\emph{arXiv}", cv_entry)
+        self.assertIn(r"\href{" + url + "}", cv_entry)
+        accepted = next(p for p in data("publications.json") if p["id"] == "low-outdegree")
         self.assertIn('class="pub-year">2027</span>', publication(accepted))
         self.assertIn('arXiv', publication(accepted))
 
+    def test_selection_ranks_do_not_duplicate_or_reorder_the_static_list(self):
+        papers = ordered_publications()
+        newest, oldest = papers[0]["id"], papers[-1]["id"]
+        rendered = render_publications(papers, [oldest, newest])
+        first = f'id="{newest}" data-selected-order="2"'
+        last = f'id="{oldest}" data-selected-order="1"'
+        self.assertEqual(rendered.count(first), 1)
+        self.assertEqual(rendered.count(last), 1)
+        self.assertLess(rendered.index(first), rendered.index(last))
+        for selection in ([newest, newest], ["unknown"]):
+            with self.subTest(selection=selection), self.assertRaises(ValueError):
+                render_publications(papers, selection)
+
     def test_acceptance_updates_and_new_journal(self):
         pubs = {p["id"]: p for p in data("publications.json")}
-        for identifier in ("ultrakmeans", "ef1"):
+        for identifier in ("ultrakmeans", "low-outdegree", "ef1"):
             pub = pubs[identifier]
             self.assertEqual(pub["category"], "conference")
             self.assertEqual(pub["status"], "to_appear")
-            self.assertIn('class="pub-status">to appear</span>', publication(pub, 1))
+            self.assertNotIn("to appear", publication(pub))
+            self.assertNotIn("to appear", cv_publications([pub]))
         self.assertEqual(pubs["ultrakmeans"]["year"], 2027)
         self.assertEqual(pubs["ultrakmeans"]["venue"], "PPoPP")
-        self.assertNotIn('<a ', publication(pubs["ultrakmeans"], 1))
+        self.assertNotIn('<a ', publication(pubs["ultrakmeans"]))
         self.assertEqual(pubs["mv-ivf"]["venue"], "VecDB")
         journal = pubs["set-cover-exponential-clocks"]
         self.assertEqual(journal["category"], "journal")
@@ -72,9 +82,9 @@ class PublicationTests(unittest.TestCase):
 
     def test_award_and_undated_submission_remain_supported(self):
         award = next(p for p in data("publications.json") if p["id"] == "ufo-trees")
-        self.assertIn('class="pub-award">Best Paper Nominee</p>', publication(award, 1))
+        self.assertIn('class="pub-award">Best Paper Nominee</p>', publication(award))
         draft = {"id": "draft", "category": "under_submission", "title": "Draft", "authors": ["Kishen N Gowda"], "venue": "Under Submission", "links": []}
-        rendered = publication(draft, 1)
+        rendered = publication(draft)
         self.assertNotIn('class="pub-year"', rendered)
         self.assertNotIn('href="#"', rendered)
 

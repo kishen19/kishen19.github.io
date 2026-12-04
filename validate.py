@@ -6,10 +6,11 @@ import hashlib
 import json
 import re
 import sys
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
-from build import CV_OUTPUT, cv_fingerprint, website_groups
+from build import CV_OUTPUT, cv_fingerprint, ordered_publications
 from news import news_records
 
 ROOT = Path(__file__).resolve().parent
@@ -22,6 +23,7 @@ class Page(HTMLParser):
         self.targets = []
         self.images = []
         self.publications = []
+        self.selected_publications = {}
         self.feed(path.read_text())
 
     def handle_starttag(self, tag, attrs):
@@ -30,6 +32,8 @@ class Page(HTMLParser):
             self.ids.append(attrs["id"])
         if tag == "li" and "publication" in attrs.get("class", "").split():
             self.publications.append(attrs.get("id"))
+            if "data-selected-order" in attrs:
+                self.selected_publications[attrs.get("id")] = attrs["data-selected-order"]
         if tag in ("img", "script", "link", "a"):
             target = attrs.get("src") or attrs.get("href")
             if target:
@@ -69,7 +73,7 @@ def main():
                 if fragment not in Page(resolved).ids:
                     errors.append(f"Missing anchor in {page.path.name}: {target}")
     publications = json.loads((ROOT / "content/publications.json").read_text())
-    expected = [p["id"] for group in website_groups(publications).values() for p in group]
+    expected = [p["id"] for p in ordered_publications(publications)]
     if pages[0].publications != expected:
         errors.append("The homepage publication list does not match the shared source and its order")
     if len(expected) != len(set(expected)):
@@ -78,17 +82,26 @@ def main():
     if len(orders) != len(set(orders)):
         errors.append("Publication order values must be unique")
     for p in publications:
+        if "online_date" in p:
+            try:
+                if date.fromisoformat(p["online_date"]).isoformat() != p["online_date"]:
+                    raise ValueError
+            except (TypeError, ValueError):
+                errors.append(f"Invalid first online date (use YYYY-MM-DD): {p['id']}")
         if "cv_date" in p and not re.fullmatch(r"[0-9]{4}-(?:0[1-9]|1[0-2])", str(p["cv_date"])):
             errors.append(f"Invalid CV month (use YYYY-MM): {p['id']}")
         if p["category"] not in ("conference", "journal", "under_submission", "preprint"):
             errors.append(f"Unknown publication category: {p['id']}")
         if not p.get("title") or not p.get("authors"):
             errors.append(f"Incomplete publication: {p['id']}")
-        if p.get("status") not in (None, "to_appear", "under_submission"):
+        if p.get("status") not in (None, "to_appear", "under_submission", "arxiv_pending"):
             errors.append(f"Unknown publication status: {p['id']}")
+        pending = p.get("status") == "arxiv_pending"
+        if pending and (p["category"] != "preprint" or p.get("venue") != "arXiv"):
+            errors.append(f"Pending arXiv submission needs a preprint entry with venue arXiv: {p['id']}")
         if p.get("status") == "under_submission" and p["category"] not in ("under_submission", "preprint"):
             errors.append(f"Submission badge on a published/accepted entry: {p['id']}")
-        if not p.get("year") and (p["category"] != "under_submission" or any(link["label"] == "arXiv" for link in p.get("links", []))):
+        if not p.get("year") and not pending and (p["category"] != "under_submission" or any(link["label"] == "arXiv" for link in p.get("links", []))):
             errors.append(f"Published, accepted, and arXiv entries need a year: {p['id']}")
         if p.get("blog", {}).get("published") and not p["blog"].get("url"):
             errors.append(f"Published blog needs a URL: {p['id']}")
@@ -98,6 +111,12 @@ def main():
         if not urlparse(target).scheme and not (css_path.parent / target).resolve().exists():
             errors.append(f"Missing CSS image: {target}")
     profile = json.loads((ROOT / "content/profile.json").read_text())
+    selected = profile.get("selected_publications", [])
+    selected_order = {identifier: str(rank) for rank, identifier in enumerate(selected, 1)}
+    if len(selected_order) != len(selected) or selected_order.keys() - set(expected):
+        errors.append("Selected publications must list unique publication IDs")
+    if pages[0].selected_publications != selected_order:
+        errors.append("The homepage selection does not match the configured publication order")
     for key in ("hero_image", "portrait"):
         if not (ROOT / profile[key]).resolve().exists():
             errors.append(f"Missing profile image: {key}")

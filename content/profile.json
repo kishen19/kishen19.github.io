@@ -3,5 +3,15 @@
   "address_lines": ["IRB 2104, 8125 Paint Branch Dr", "College Park, MD, US"],
   "portrait": "assets/img/testimonial-2.jpg",
   "hero_image": "assets/img/iitgn-bg.jpg",
-  "show_news": true
+  "show_news": true,
+  "selected_publications": [
+    "colpipnn",
+    "mv-ivf",
+    "ultrakmeans",
+    "ufo-trees",
+    "parallel-hac-low-dimensions",
+    "centroid-linkage",
+    "parsld",
+    "golden-barrier"
+  ]
 }

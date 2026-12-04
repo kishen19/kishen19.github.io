@@ -1,6 +1,20 @@
 [
   {
+    "id": "colpipnn",
+    "online_date": "2026-12-01",
+    "cv_date": "2026-12",
+    "order": 22,
+    "category": "preprint",
+    "title": "ColPiPNN: Lifting Partition-Based Graph Construction for Scalable Multi-Vector Retrieval",
+    "authors": ["Kishen N Gowda", "Laxman Dhulipala", "Lars Gottesbüren", "Rajesh Jayaram", "Tobias Rubel", "Richard Wen"],
+    "venue": "arXiv",
+    "year": 2026,
+    "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.02602v1"}],
+    "source": "arXiv:2612.02602v1, submitted December 1, 2026"
+  },
+  {
     "id": "batch-dynamic-coreness",
+    "online_date": "2026-11-18",
     "cv_date": "2026-11",
     "order": 21,
     "category": "preprint",
@@ -13,6 +27,7 @@
   },
   {
     "id": "ultrakmeans",
+    "online_date": "2026-11-11",
     "cv_date": "2027-03",
     "order": 20,
     "category": "conference",
@@ -25,6 +40,7 @@
   },
   {
     "id": "mv-ivf",
+    "online_date": "2026-09-03",
     "cv_date": "2026-08",
     "order": 19,
     "category": "conference",
@@ -33,7 +49,6 @@
     "venue": "VecDB",
     "year": 2026,
     "source": "CV/bibliography.bib; VecDB 2026 accepted-papers page",
-    "selected": true,
     "tags": ["Multi-vector retrieval", "Late interaction", "Clustering", "Indexing"],
     "summary": "Studies multi-vector clustering as an indexing approach for retrieval when each item is represented by multiple vectors.",
     "visual": {
@@ -46,6 +61,7 @@
   },
   {
     "id": "low-outdegree",
+    "online_date": "2026-02-19",
     "cv_date": "2027-01",
     "order": 18,
     "category": "conference",
@@ -59,6 +75,7 @@
   },
   {
     "id": "set-cover-exponential-clocks",
+    "online_date": "2026-10-23",
     "cv_date": "2027-03",
     "order": 17,
     "category": "journal",
@@ -71,6 +88,7 @@
   },
   {
     "id": "golden-barrier-journal",
+    "online_date": "2026-05-23",
     "cv_date": "2026-05",
     "order": 16,
     "category": "journal",
@@ -83,6 +101,7 @@
   },
   {
     "id": "ef1",
+    "online_date": "2026-05-16",
     "cv_date": "2026-12",
     "order": 15,
     "category": "conference",
@@ -96,6 +115,7 @@
   },
   {
     "id": "chamfer-linkage",
+    "online_date": "2026-02-11",
     "cv_date": "2026-02",
     "order": 14,
     "category": "preprint",
@@ -108,6 +128,7 @@
   },
   {
     "id": "ufo-trees",
+    "online_date": "2026-01-15",
     "cv_date": "2026-01",
     "order": 13,
     "category": "conference",
@@ -116,13 +137,13 @@
     "venue": "PPoPP",
     "year": 2026,
     "award": "Best Paper Nominee",
-    "selected": true,
     "tags": ["Parallel algorithms", "Dynamic trees", "Data structures"],
     "summary": "Develops parallel batch-dynamic tree data structures designed around both provable efficiency and practical performance.",
     "links": [{"label": "DOI", "url": "https://doi.org/10.1145/3774934.3786431"}, {"label": "arXiv", "url": "https://arxiv.org/abs/2601.10706"}]
   },
   {
     "id": "parallel-hac-low-dimensions",
+    "online_date": "2025-07-26",
     "cv_date": "2025-07",
     "order": 12,
     "category": "preprint",
@@ -131,13 +152,13 @@
     "venue": "arXiv",
     "year": 2025,
     "status": "under_submission",
-    "selected": false,
     "tags": ["Hierarchical clustering", "Parallel algorithms", "Low-dimensional geometry"],
     "summary": "Studies parallel algorithms for hierarchical agglomerative clustering in low-dimensional settings.",
     "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2507.20047"}]
   },
   {
     "id": "dynamic-single-linkage",
+    "online_date": "2025-06-23",
     "cv_date": "2025-07",
     "order": 11,
     "category": "conference",
@@ -145,7 +166,6 @@
     "authors": ["Quinten De Man", "Laxman Dhulipala", "Kishen N Gowda"],
     "venue": "SPAA",
     "year": 2025,
-    "selected": true,
     "tags": ["Single-linkage clustering", "Dynamic algorithms", "Parallel algorithms"],
     "summary": "Develops parallel algorithms for maintaining single-linkage clustering as the underlying data changes.",
     "links": [
@@ -155,6 +175,7 @@
   },
   {
     "id": "centroid-linkage",
+    "online_date": "2024-06-07",
     "cv_date": "2024-12",
     "order": 10,
     "category": "conference",
@@ -162,7 +183,6 @@
     "authors": ["MohammadHossein Bateni", "Laxman Dhulipala", "Willem Fletcher", "Kishen N Gowda", "D Ellis Hershkowitz", "Rajesh Jayaram", "Jakub Łącki"],
     "venue": "NeurIPS",
     "year": 2024,
-    "selected": true,
     "tags": ["Hierarchical clustering", "Centroid linkage", "Parallel algorithms"],
     "summary": "Presents algorithmic and implementation advances for centroid-linkage hierarchical agglomerative clustering.",
     "links": [
@@ -173,6 +193,7 @@
   },
   {
     "id": "hard-to-hac",
+    "online_date": "2024-04-23",
     "cv_date": "2024-07",
     "order": 9,
     "category": "conference",
@@ -180,7 +201,6 @@
     "authors": ["MohammadHossein Bateni", "Laxman Dhulipala", "Kishen N Gowda", "D Ellis Hershkowitz", "Rajesh Jayaram", "Jakub Łącki"],
     "venue": "ICALP",
     "year": 2024,
-    "selected": false,
     "tags": ["Hierarchical clustering", "Average linkage", "Fine-grained complexity"],
     "summary": "Establishes computational barriers for average-linkage hierarchical agglomerative clustering in sequential and parallel settings.",
     "links": [
@@ -190,6 +210,7 @@
   },
   {
     "id": "parsld",
+    "online_date": "2024-04-29",
     "cv_date": "2024-06",
     "order": 8,
     "category": "conference",
@@ -197,7 +218,6 @@
     "authors": ["Laxman Dhulipala", "Xiaojun Dong", "Kishen N Gowda", "Yan Gu"],
     "venue": "SPAA",
     "year": 2024,
-    "selected": true,
     "tags": ["Dendrograms", "Single-linkage clustering", "Parallel algorithms"],
     "summary": "Develops parallel algorithms for constructing dendrograms and computing single-linkage clustering, with an accompanying implementation.",
     "links": [
@@ -208,6 +228,7 @@
   },
   {
     "id": "fpt-forest-journal",
+    "online_date": "2024-01-27",
     "cv_date": "2024-01",
     "order": 7,
     "category": "journal",
@@ -215,13 +236,13 @@
     "authors": ["Kishen N Gowda", "Aditya Lonkar", "Fahad Panolan", "Vraj Patel", "Saket Saurabh"],
     "venue": "Algorithmica",
     "year": 2024,
-    "selected": false,
     "tags": ["Parameterized algorithms", "Graph deletion", "Randomized algorithms"],
     "summary": "Develops improved fixed-parameter algorithms for vertex-deletion problems targeting forest-like graph structures.",
     "links": [{"label": "DOI", "url": "https://doi.org/10.1007/s00453-023-01206-z"}]
   },
   {
     "id": "socially-fair-clustering",
+    "online_date": "2022-08-22",
     "cv_date": "2023-09",
     "order": 6,
     "category": "conference",
@@ -229,7 +250,6 @@
     "authors": ["Sruthi Gorantla", "Kishen N Gowda", "Amit Deshpande", "Anand Louis"],
     "venue": "ECML PKDD",
     "year": 2023,
-    "selected": false,
     "tags": ["Fair clustering", "Approximation algorithms", "Subspace clustering"],
     "summary": "Studies center-based and linear-subspace clustering under a social-fairness objective, with algorithms and empirical evaluation.",
     "links": [
@@ -240,6 +260,7 @@
   },
   {
     "id": "golden-barrier",
+    "online_date": "2022-10-24",
     "cv_date": "2023-01",
     "order": 5,
     "category": "conference",
@@ -247,7 +268,6 @@
     "authors": ["Kishen N Gowda", "Thomas Pensyl", "Aravind Srinivasan", "Khoa Trinh"],
     "venue": "SODA",
     "year": 2023,
-    "selected": true,
     "tags": ["k-median", "Approximation algorithms", "LP rounding"],
     "summary": "Develops improved bi-point rounding algorithms for k-median together with a barrier result for this approach.",
     "links": [
@@ -257,6 +277,7 @@
   },
   {
     "id": "fpt-forest-conference",
+    "online_date": "2020-09-26",
     "cv_date": "2020-12",
     "order": 4,
     "category": "conference",
@@ -264,7 +285,6 @@
     "authors": ["Kishen N Gowda", "Aditya Lonkar", "Fahad Panolan", "Vraj Patel", "Saket Saurabh"],
     "venue": "ISAAC",
     "year": 2020,
-    "selected": false,
     "tags": ["Parameterized algorithms", "Graph deletion", "Randomized algorithms"],
     "summary": "Develops improved fixed-parameter algorithms for vertex-deletion problems targeting forest-like graph structures.",
     "links": [
@@ -275,6 +295,7 @@
   },
   {
     "id": "elections",
+    "online_date": "2020-05-06",
     "cv_date": "2020-05",
     "order": 3,
     "category": "conference",
@@ -282,7 +303,6 @@
     "authors": ["Kishen N Gowda", "Neeldhara Misra", "Vraj Patel"],
     "venue": "IWOCA",
     "year": 2020,
-    "selected": false,
     "tags": ["Parameterized complexity", "Computational social choice", "Elections"],
     "summary": "Examines attacking and defending district-based elections through the lens of parameterized complexity.",
     "links": [

@@ -5,14 +5,24 @@
   },
   "items": [
   {
+    "id": "colpipnn-arxiv",
+    "date": "2026-12",
+    "text": "[ColPiPNN](https://arxiv.org/abs/2612.02602v1) is now available on arXiv."
+  },
+  {
     "id": "ebay-erupt-grant",
     "date": "2026-11",
-    "text": "We received a $100,000 eBay eRUPT grant for research on adaptive, AI-assisted query planning."
+    "text": "Received a $100,000 eBay eRUPT grant with my advisors."
   },
   {
     "id": "vecdb-presentation",
     "date": "2026-09",
-    "text": "I will be presenting a poster on [MV-IVF](#mv-ivf), a native inverted-file indexing approach for multi-vector retrieval, at the [VecDB 2026 workshop](https://vecdb-ws.github.io/vldb2026/papers.html) in Boston."
+    "text": "I will be presenting a poster on [MV-IVF](#mv-ivf) at the [VecDB 2026 workshop](https://vecdb-ws.github.io/vldb2026/papers.html) in Boston."
+  },
+  {
+    "id": "ebay-summer-internship",
+    "date": "2026-06",
+    "text": "Starting a summer internship at eBay, San Jose."
   },
   {
     "id": "ufo-trees-nominee",
@@ -22,37 +32,34 @@
   {
     "id": "spaa-clustering-tutorial",
     "date": "2025-07",
-    "text": "I will be co-presenting a tutorial on parallel clustering at SPAA in Portland."
+    "text": "I will be co-presenting a tutorial on parallel clustering at SPAA 2025 in Portland."
   },
   {
     "id": "brown-theory-seminar",
     "date": "2025-02",
-    "text": "I will be giving a talk on [Optimal Parallel Algorithms for Single-Linkage Clustering](#parsld) at the [Brown Theory Seminar](https://theoryseminar.cs.brown.edu/Spring2025.html)."
+    "text": "I will be presenting the [ParSLD work](#parsld) at the [Brown Theory Seminar](https://theoryseminar.cs.brown.edu/Spring2025.html)."
   },
   {
     "id": "algoparc-workshop",
     "date": "2025-03",
-    "text": "I will be attending the [3rd AlgoPARC workshop on Parallel Algorithms and Data Structures](https://algoparc.ics.hawaii.edu/workshop/2025/index.html) at the University of Hawaiʻi at Mānoa."
+    "text": "Invited to attend the [3rd AlgoPARC workshop on Parallel Algorithms and Data Structures](https://algoparc.ics.hawaii.edu/workshop/2025/index.html) at the University of Hawaiʻi at Mānoa."
   },
   {
     "id": "icerm-graph-algorithms",
     "date": "2025-02",
-    "text": "I will be attending the [ICERM workshop on Fusing Theory and Practice of Graph Algorithms](https://icerm.brown.edu/program/hot_topics_workshop/htw-25-ftpga#section-2) at Brown University."
+    "text": "Invited to attend the [ICERM workshop on Fusing Theory and Practice of Graph Algorithms](https://icerm.brown.edu/program/hot_topics_workshop/htw-25-ftpga#section-2) at Brown University."
   },
   {
     "id": "dimacs-fine-grained",
     "date": "2024-07",
+    "draft": true,
     "text": "I will be attending the [DIMACS tutorial on fine-grained complexity](https://dimacs.rutgers.edu/dimacsevents/workshop-details/dimacs-tutorial-on-fine-grained-complexity)."
   },
   {
     "id": "dimacs-high-dim",
     "date": "2024-05",
+    "draft": true,
     "text": "I will be attending the [DIMACS workshop on Efficient Algorithms for High Dimensional Metrics](https://dimacs.rutgers.edu/dimacsevents/workshop-details/dimacs-workshop-on-efficient-algorithms-for-high-d)."
-  },
-  {
-    "id": "kmedian-cats",
-    "date": "2023-09",
-    "text": "I will be presenting our work on k-median at the [Capital Area Theory Seminar](https://cats.cs.umd.edu/fall23.html), UMD."
   }
   ]
 }

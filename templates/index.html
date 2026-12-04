@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="assets/css/refresh.css">
   <script src="assets/js/refresh.js" defer></script>
   <script type="module" src="assets/js/news.mjs"></script>
+  <script type="module" src="assets/js/publications.mjs"></script>
 </head>
 <body id="top">
   <span id="page-top" class="legacy-anchor" aria-hidden="true"></span>
@@ -47,6 +48,16 @@
       <div class="about-portrait">
         <div class="portrait-wrap"><img src="@@PORTRAIT@@" width="511" height="565" alt="Kishen Gowda smiling in a blue striped shirt" fetchpriority="high"></div>
       </div>
+      <nav class="professional-links" aria-label="Professional links">
+        <span>
+          <a class="ink-button" href="@@CV_URL@@">CV <span aria-hidden="true">↗</span></a>
+          <a href="https://scholar.google.com/citations?user=JzSyIlcAAAAJ&amp;hl=en">Google Scholar</a>
+        </span>
+        <span>
+          <a href="https://github.com/kishen19">GitHub</a>
+          <a href="https://www.linkedin.com/in/kishen19/">LinkedIn</a>
+        </span>
+      </nav>
       <div class="about-copy">
         <h2 id="about-title">A little about me<span aria-hidden="true">.</span></h2>
         @@ABOUT@@
@@ -54,12 +65,6 @@
           <h3 id="interests-title">Research interests</h3>
           @@INTERESTS@@
         </section>
-        <div class="professional-links" aria-label="Professional links">
-          <a class="ink-button" href="@@CV_URL@@">CV <span aria-hidden="true">↗</span></a>
-          <a href="https://scholar.google.com/citations?user=JzSyIlcAAAAJ&amp;hl=en">Google Scholar</a>
-          <a href="https://github.com/kishen19">GitHub</a>
-          <a href="https://www.linkedin.com/in/kishen19/">LinkedIn</a>
-        </div>
       </div>
       @@NEWS@@
     </section>
@@ -68,6 +73,10 @@
       <svg class="curve research-curve" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path class="curve-mint" d="M0 24 C320 92 650 -10 1010 28 C1190 55 1330 52 1440 20 L1440 86 L0 86 Z"/><path class="curve-pub" d="M0 54 C350 100 720 16 1060 50 C1230 76 1350 78 1440 42 L1440 86 L0 86 Z"/></svg>
       <div class="shell research-inner">
         <div class="publications-heading"><h2 id="publications-title">Publications<span aria-hidden="true">.</span></h2><a href="https://scholar.google.com/citations?user=JzSyIlcAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a></div>
+        <div class="publication-views" role="group" aria-label="Publication views" hidden>
+          <button type="button" data-publication-view="selected" aria-controls="publication-list" aria-pressed="false">Selected Works</button>
+          <button type="button" data-publication-view="all" aria-controls="publication-list" aria-pressed="true">All Papers</button>
+        </div>
 @@PUBLICATIONS@@
       </div>
     </section>
