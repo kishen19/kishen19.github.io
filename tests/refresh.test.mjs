@@ -19,19 +19,24 @@ function fixture(reduced = false, { contactPhoto = true, withComic = true } = {}
   };
   const hero = { top: 0, getBoundingClientRect() { return { top: this.top }; } };
   const scene = { style: { setProperty(key, value) { this[key] = value; } } };
+  const aboutTransition = {
+    top: 800,
+    getBoundingClientRect() { return { top: this.top, height: 600 }; },
+    style: { setProperty(key, value) { this[key] = value; } },
+  };
   const contact = { top: 800, getBoundingClientRect() { return { top: this.top }; } };
   const contactScene = { style: { setProperty(key, value) { this[key] = value; } } };
   const comic = { style: { setProperty(key, value) { this[key] = value; } } };
   const motion = { matches: reduced, addEventListener: (_, handler) => events.set('motion', handler) };
   let nextTimer = 0;
   runInNewContext(source, {
-    document: { querySelector: selector => ({ '.hello': hero, '.hello-scene': scene, '.typing-line': line, '.contact': contact, '.contact-scene': contactPhoto ? contactScene : null, '.comic': withComic ? comic : null })[selector] },
+    document: { querySelector: selector => ({ '.hello': hero, '.hello-scene': scene, '.typing-line': line, '.about-transition': aboutTransition, '.contact': contact, '.contact-scene': contactPhoto ? contactScene : null, '.comic': withComic ? comic : null })[selector] },
     window: { innerHeight: 800, matchMedia: () => motion, addEventListener: (event, handler) => events.set(event, handler) },
     setTimeout: handler => { timers.set(++nextTimer, handler); return nextTimer; },
     clearTimeout: id => timers.delete(id),
     requestAnimationFrame: handler => handler(),
   });
-  return { timers, events, classes, prefix, name, line, hero, scene, contact, contactScene, comic, motion };
+  return { timers, events, classes, prefix, name, line, hero, scene, aboutTransition, contact, contactScene, comic, motion };
 }
 
 const standard = fixture();
@@ -48,12 +53,17 @@ while (standard.timers.size) {
 assert.equal(standard.prefix.textContent + standard.name.textContent, "I'm Kishen");
 assert(!standard.classes.has('is-typing'));
 assert.equal(standard.line.style.width, '');
+assert.equal(standard.aboutTransition.style['--ribbon-progress'], '-1.000');
+standard.aboutTransition.top = 100;
 standard.hero.top = -125;
 standard.events.get('scroll')();
 assert.equal(standard.scene.style['--parallax-offset'], '20.0px');
+assert.equal(standard.aboutTransition.style['--ribbon-progress'], '0.000');
+standard.aboutTransition.top = -1000;
 standard.hero.top = -1000;
 standard.events.get('scroll')();
 assert.equal(standard.scene.style['--parallax-offset'], '48.0px');
+assert.equal(standard.aboutTransition.style['--ribbon-progress'], '1.000');
 assert.equal(standard.contactScene.style['--contact-parallax-offset'], '-36.0px');
 standard.contact.top = 400;
 standard.events.get('scroll')();
@@ -69,6 +79,7 @@ assert.equal(standard.comic.style['--comic-tilt'], '2.45deg');
 standard.motion.matches = true;
 standard.events.get('motion')();
 assert.equal(standard.scene.style['--parallax-offset'], '0.0px');
+assert.equal(standard.aboutTransition.style['--ribbon-progress'], '0.000');
 assert.equal(standard.contactScene.style['--contact-parallax-offset'], '0.0px');
 assert.equal(standard.comic.style['--comic-shift'], '0.0px');
 assert.equal(standard.comic.style['--comic-tilt'], '2.00deg');
@@ -80,6 +91,7 @@ assert.equal(reduced.prefix.textContent + reduced.name.textContent, "I'm Kishen"
 reduced.hero.top = -400;
 reduced.events.get('scroll')();
 assert.equal(reduced.scene.style['--parallax-offset'], '0.0px');
+assert.equal(reduced.aboutTransition.style['--ribbon-progress'], '0.000');
 assert.equal(reduced.contactScene.style['--contact-parallax-offset'], '0.0px');
 assert.equal(reduced.comic.style['--comic-shift'], '0.0px');
 
@@ -98,4 +110,4 @@ const comicOnly = fixture(false, { contactPhoto: false });
 comicOnly.contact.top = -1000;
 comicOnly.events.get('scroll')();
 assert.equal(comicOnly.comic.style['--comic-shift'], '-7.0px');
-console.log('Greeting, hero/contact parallax, comic, and reduced-motion checks passed.');
+console.log('Greeting, hero/contact parallax, About ribbons, comic, and reduced-motion checks passed.');

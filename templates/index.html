@@ -44,35 +44,68 @@
   </section>
 
   <main id="main">
-    <section class="about shell" id="about" aria-labelledby="about-title">
-      <div class="about-portrait">
-        <div class="portrait-wrap"><img src="@@PORTRAIT@@" width="5458" height="5346" alt="Kishen Gowda" fetchpriority="high"></div>
+    <div class="about-transition">
+      <div class="about-ribbons" aria-hidden="true">
+        <svg class="about-ribbon about-ribbon-left" viewBox="0 0 240 700" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <path id="ribbon-left-wide" vector-effect="non-scaling-stroke" d="M-106 -90 C-28 18 161 77 174 204 C188 336 46 411 51 542 C56 632 101 693 152 783"/>
+            <path id="ribbon-left-medium" vector-effect="non-scaling-stroke" d="M-121 -66 C-43 32 135 84 145 206 C156 329 19 418 22 544 C25 637 68 691 120 785"/>
+            <path id="ribbon-left-fine" vector-effect="non-scaling-stroke" d="M-79 -98 C1 16 189 81 200 215 C211 347 74 430 81 549 C86 641 130 701 178 787"/>
+          </defs>
+          <use class="ribbon-wide" href="#ribbon-left-wide"/>
+          <use class="ribbon-medium" href="#ribbon-left-medium"/>
+          <use class="ribbon-fine" href="#ribbon-left-fine"/>
+        </svg>
+        <svg class="about-ribbon about-ribbon-right" viewBox="0 0 240 700" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <path id="ribbon-right-wide" vector-effect="non-scaling-stroke" d="M323 59 C242 133 205 189 210 298 C214 414 48 464 51 573 C54 675 129 730 204 798"/>
+            <path id="ribbon-right-medium" vector-effect="non-scaling-stroke" d="M349 73 C269 146 234 202 238 304 C243 422 77 473 79 578 C81 676 157 728 229 796"/>
+            <path id="ribbon-right-fine" vector-effect="non-scaling-stroke" d="M301 52 C221 128 185 183 186 286 C189 402 23 457 25 571 C28 674 101 736 177 806"/>
+          </defs>
+          <use class="ribbon-wide" href="#ribbon-right-wide"/>
+          <use class="ribbon-medium" href="#ribbon-right-medium"/>
+          <use class="ribbon-fine" href="#ribbon-right-fine"/>
+        </svg>
+        <svg class="about-ribbon about-ribbon-left about-ribbon-tint" viewBox="0 0 240 700" preserveAspectRatio="none" focusable="false">
+          <use class="ribbon-wide" href="#ribbon-left-wide"/>
+          <use class="ribbon-medium" href="#ribbon-left-medium"/>
+          <use class="ribbon-fine" href="#ribbon-left-fine"/>
+        </svg>
+        <svg class="about-ribbon about-ribbon-right about-ribbon-tint" viewBox="0 0 240 700" preserveAspectRatio="none" focusable="false">
+          <use class="ribbon-wide" href="#ribbon-right-wide"/>
+          <use class="ribbon-medium" href="#ribbon-right-medium"/>
+          <use class="ribbon-fine" href="#ribbon-right-fine"/>
+        </svg>
       </div>
-      <nav class="professional-links" aria-label="Professional links">
-        <span>
-          <a class="ink-button" href="@@CV_URL@@">CV <span aria-hidden="true">↗</span></a>
-          <a href="https://scholar.google.com/citations?user=JzSyIlcAAAAJ&amp;hl=en">Google Scholar</a>
-        </span>
-        <span>
-          <a href="https://github.com/kishen19">GitHub</a>
-          <a href="https://www.linkedin.com/in/kishen19/">LinkedIn</a>
-        </span>
-      </nav>
-      <div class="about-copy">
-        <h2 id="about-title">A little about me<span aria-hidden="true">.</span></h2>
-        @@ABOUT@@
-        <section class="research-interests" aria-labelledby="interests-title">
-          <h3 id="interests-title">Research interests</h3>
-          @@INTERESTS@@
-        </section>
-      </div>
-      @@NEWS@@
-    </section>
+      <section class="about shell" id="about" aria-labelledby="about-title">
+        <div class="about-portrait">
+          <div class="portrait-wrap"><img src="@@PORTRAIT@@" width="5458" height="5346" alt="Kishen Gowda" fetchpriority="high"></div>
+        </div>
+        <nav class="professional-links" aria-label="Professional links">
+          <span>
+            <a class="ink-button" href="@@CV_URL@@">CV <span aria-hidden="true">↗</span></a>
+            <a href="https://scholar.google.com/citations?user=JzSyIlcAAAAJ&amp;hl=en">Google Scholar</a>
+          </span>
+          <span>
+            <a href="https://github.com/kishen19">GitHub</a>
+            <a href="https://www.linkedin.com/in/kishen19/">LinkedIn</a>
+          </span>
+        </nav>
+        <div class="about-copy">
+          <h2 id="about-title">A little about me<span aria-hidden="true">.</span></h2>
+          @@ABOUT@@
+          <section class="research-interests" aria-labelledby="interests-title">
+            <h3 id="interests-title">Research interests</h3>
+            @@INTERESTS@@
+          </section>
+        </div>
+        @@NEWS@@
+      </section>
+    </div>
 
     <section class="research" id="publications" aria-labelledby="publications-title">
-      <svg class="curve research-curve" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path class="curve-mint" d="M0 24 C320 92 650 -10 1010 28 C1190 55 1330 52 1440 20 L1440 86 L0 86 Z"/><path class="curve-pub" d="M0 54 C350 100 720 16 1060 50 C1230 76 1350 78 1440 42 L1440 86 L0 86 Z"/></svg>
-      <div class="shell research-inner">
-        <div class="publications-heading"><h2 id="publications-title">Publications<span aria-hidden="true">.</span></h2><a href="https://scholar.google.com/citations?user=JzSyIlcAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a></div>
+      <div class="shell">
+        <h2 class="publications-heading" id="publications-title">Publications<span aria-hidden="true">.</span></h2>
         <div class="publication-views" role="group" aria-label="Publication views" hidden>
           <button type="button" data-publication-view="selected" aria-controls="publication-list" aria-pressed="false">Selected Works</button>
           <button type="button" data-publication-view="all" aria-controls="publication-list" aria-pressed="true">All Papers</button>

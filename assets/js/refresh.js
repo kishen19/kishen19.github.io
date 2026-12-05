@@ -2,6 +2,7 @@
 const hero = document.querySelector('.hello');
 const scene = document.querySelector('.hello-scene');
 const line = document.querySelector('.typing-line');
+const aboutTransition = document.querySelector('.about-transition');
 const contact = document.querySelector('.contact');
 const contactScene = document.querySelector('.contact-scene');
 const comic = document.querySelector('.comic');
@@ -35,20 +36,30 @@ if (line && !reducedMotion.matches) {
   typingTimer = setTimeout(typeNext, 220);
 }
 
-// Move only the photograph, not the content. The extra image bleed hides its edges.
 let framePending = false;
 let lastOffset = -1;
+let lastRibbonProgress = '';
 let lastContactOffset = -1;
 let lastComicShift = '';
 function updateParallax() {
   framePending = false;
   // Read positions together before writing transforms; nothing changes document flow.
   const heroTop = hero && scene ? hero.getBoundingClientRect().top : 0;
+  const aboutBounds = aboutTransition && !reducedMotion.matches ? aboutTransition.getBoundingClientRect() : null;
   const contactTop = contact && (contactScene || comic) ? contact.getBoundingClientRect().top : 0;
   const offset = reducedMotion.matches ? 0 : Math.max(0, Math.min(48, -heroTop * .16));
   if (scene && offset !== lastOffset) {
     scene.style.setProperty('--parallax-offset', `${offset.toFixed(1)}px`);
     lastOffset = offset;
+  }
+  if (aboutTransition) {
+    const viewportHeight = window.innerHeight;
+    const progress = aboutBounds ? (viewportHeight - 2 * aboutBounds.top - aboutBounds.height) / (viewportHeight + aboutBounds.height) : 0;
+    const ribbonProgress = Math.max(-1, Math.min(1, progress)).toFixed(3);
+    if (ribbonProgress !== lastRibbonProgress) {
+      aboutTransition.style.setProperty('--ribbon-progress', ribbonProgress);
+      lastRibbonProgress = ribbonProgress;
+    }
   }
   if (contact && contactScene) {
     const contactOffset = reducedMotion.matches ? 0 : Math.max(-36, Math.min(36, (window.innerHeight * .5 - contactTop) * .12));
@@ -73,7 +84,7 @@ function requestParallax() {
     requestAnimationFrame(updateParallax);
   }
 }
-if ((hero && scene) || (contact && (contactScene || comic))) {
+if ((hero && scene) || aboutTransition || (contact && (contactScene || comic))) {
   window.addEventListener('scroll', requestParallax, { passive: true });
   window.addEventListener('resize', requestParallax, { passive: true });
   updateParallax();

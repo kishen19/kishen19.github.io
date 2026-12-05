@@ -44,34 +44,67 @@
   </section>
 
   <main id="main">
-    <section class="about shell" id="about" aria-labelledby="about-title">
-      <div class="about-portrait">
-        <div class="portrait-wrap"><img src="assets/img/kishen_headshot.jpg" width="5458" height="5346" alt="Kishen Gowda" fetchpriority="high"></div>
+    <div class="about-transition">
+      <div class="about-ribbons" aria-hidden="true">
+        <svg class="about-ribbon about-ribbon-left" viewBox="0 0 240 700" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <path id="ribbon-left-wide" vector-effect="non-scaling-stroke" d="M-106 -90 C-28 18 161 77 174 204 C188 336 46 411 51 542 C56 632 101 693 152 783"/>
+            <path id="ribbon-left-medium" vector-effect="non-scaling-stroke" d="M-121 -66 C-43 32 135 84 145 206 C156 329 19 418 22 544 C25 637 68 691 120 785"/>
+            <path id="ribbon-left-fine" vector-effect="non-scaling-stroke" d="M-79 -98 C1 16 189 81 200 215 C211 347 74 430 81 549 C86 641 130 701 178 787"/>
+          </defs>
+          <use class="ribbon-wide" href="#ribbon-left-wide"/>
+          <use class="ribbon-medium" href="#ribbon-left-medium"/>
+          <use class="ribbon-fine" href="#ribbon-left-fine"/>
+        </svg>
+        <svg class="about-ribbon about-ribbon-right" viewBox="0 0 240 700" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <path id="ribbon-right-wide" vector-effect="non-scaling-stroke" d="M323 59 C242 133 205 189 210 298 C214 414 48 464 51 573 C54 675 129 730 204 798"/>
+            <path id="ribbon-right-medium" vector-effect="non-scaling-stroke" d="M349 73 C269 146 234 202 238 304 C243 422 77 473 79 578 C81 676 157 728 229 796"/>
+            <path id="ribbon-right-fine" vector-effect="non-scaling-stroke" d="M301 52 C221 128 185 183 186 286 C189 402 23 457 25 571 C28 674 101 736 177 806"/>
+          </defs>
+          <use class="ribbon-wide" href="#ribbon-right-wide"/>
+          <use class="ribbon-medium" href="#ribbon-right-medium"/>
+          <use class="ribbon-fine" href="#ribbon-right-fine"/>
+        </svg>
+        <svg class="about-ribbon about-ribbon-left about-ribbon-tint" viewBox="0 0 240 700" preserveAspectRatio="none" focusable="false">
+          <use class="ribbon-wide" href="#ribbon-left-wide"/>
+          <use class="ribbon-medium" href="#ribbon-left-medium"/>
+          <use class="ribbon-fine" href="#ribbon-left-fine"/>
+        </svg>
+        <svg class="about-ribbon about-ribbon-right about-ribbon-tint" viewBox="0 0 240 700" preserveAspectRatio="none" focusable="false">
+          <use class="ribbon-wide" href="#ribbon-right-wide"/>
+          <use class="ribbon-medium" href="#ribbon-right-medium"/>
+          <use class="ribbon-fine" href="#ribbon-right-fine"/>
+        </svg>
       </div>
-      <nav class="professional-links" aria-label="Professional links">
-        <span>
-          <a class="ink-button" href="assets/files/kishen-gowda-cv.pdf">CV <span aria-hidden="true">↗</span></a>
-          <a href="https://scholar.google.com/citations?user=JzSyIlcAAAAJ&amp;hl=en">Google Scholar</a>
-        </span>
-        <span>
-          <a href="https://github.com/kishen19">GitHub</a>
-          <a href="https://www.linkedin.com/in/kishen19/">LinkedIn</a>
-        </span>
-      </nav>
-      <div class="about-copy">
-        <h2 id="about-title">A little about me<span aria-hidden="true">.</span></h2>
-        <p>I'm a final-year Ph.D. student in Computer Science at the <a href="https://www.cs.umd.edu/">University of Maryland, College Park</a>, where I am fortunate to be advised by <a href="https://ldhulipala.github.io/">Laxman Dhulipala</a> and <a href="https://www.cs.umd.edu/~srin/">Aravind Srinivasan</a>. Prior to joining UMD, I completed my bachelor's in Computer Science and Engineering at <a href="https://iitgn.ac.in/">IIT Gandhinagar</a>.</p>
+      <section class="about shell" id="about" aria-labelledby="about-title">
+        <div class="about-portrait">
+          <div class="portrait-wrap"><img src="assets/img/kishen_headshot.jpg" width="5458" height="5346" alt="Kishen Gowda" fetchpriority="high"></div>
+        </div>
+        <nav class="professional-links" aria-label="Professional links">
+          <span>
+            <a class="ink-button" href="assets/files/kishen-gowda-cv.pdf">CV <span aria-hidden="true">↗</span></a>
+            <a href="https://scholar.google.com/citations?user=JzSyIlcAAAAJ&amp;hl=en">Google Scholar</a>
+          </span>
+          <span>
+            <a href="https://github.com/kishen19">GitHub</a>
+            <a href="https://www.linkedin.com/in/kishen19/">LinkedIn</a>
+          </span>
+        </nav>
+        <div class="about-copy">
+          <h2 id="about-title">A little about me<span aria-hidden="true">.</span></h2>
+          <p>I'm a final-year Ph.D. student in Computer Science at the <a href="https://www.cs.umd.edu/">University of Maryland, College Park</a>, where I am fortunate to be advised by <a href="https://ldhulipala.github.io/">Laxman Dhulipala</a> and <a href="https://www.cs.umd.edu/~srin/">Aravind Srinivasan</a>. Prior to joining UMD, I completed my bachelor's in Computer Science and Engineering at <a href="https://iitgn.ac.in/">IIT Gandhinagar</a>.</p>
 
-        <section class="research-interests" aria-labelledby="interests-title">
-          <h3 id="interests-title">Research interests</h3>
-          <p>My research focuses on designing fast, scalable algorithms for graph-theoretic and combinatorial optimization problems. Strong theoretical guarantees and efficient parallel implementations are central to my work. I am especially interested in principled approaches to clustering and nearest-neighbor search.</p>
+          <section class="research-interests" aria-labelledby="interests-title">
+            <h3 id="interests-title">Research interests</h3>
+            <p>My research focuses on designing fast, scalable algorithms for graph-theoretic and combinatorial optimization problems. Strong theoretical guarantees and efficient parallel implementations are central to my work. I am especially interested in principled approaches to clustering and nearest-neighbor search.</p>
 <p><strong>Parallel Clustering and Nearest-Neighbor Search.</strong> I am interested in designing parallel algorithms that make high-quality clustering practical for large graphs and high-dimensional vector and multi-vector data. I am also interested in leveraging these methods to accelerate large-scale nearest-neighbor search, and vice versa.</p>
 <p><strong>Multi-Vector Retrieval.</strong> The token-level representations that give late-interaction models their high retrieval accuracy also make them expensive to index and search at scale. My goal is to design principled, native multi-vector indexes that preserve the point-cloud structure of each item’s embeddings and are fast to build and query.</p>
 <p><strong>Parallel Graph Algorithms.</strong> I am interested in developing fast parallel algorithms and data structures for graphs in static, dynamic, and batch-dynamic settings, with strong theoretical guarantees and good performance in practice.</p>
 
-        </section>
-      </div>
-      <aside class="lately" aria-labelledby="lately-title" data-news-limit="3" data-news-max-age-months="18">
+          </section>
+        </div>
+        <aside class="lately" aria-labelledby="lately-title" data-news-limit="3" data-news-max-age-months="18">
   <h3 id="lately-title">Lately</h3>
   <ul class="news-recent"><li id="news-colpipnn-arxiv" data-news-year="2026" data-news-month="12" data-news-order="0"><time class="news-date" datetime="2026-12">Dec 2026</time><p><a href="https://arxiv.org/abs/2612.02602v1" target="_blank" rel="noopener noreferrer">ColPiPNN</a> is now available on arXiv.</p></li><li id="news-ebay-erupt-grant" data-news-year="2026" data-news-month="11" data-news-order="1"><time class="news-date" datetime="2026-11">Nov 2026</time><p>Received a $100,000 eBay eRUPT grant with my advisors.</p></li><li id="news-vecdb-presentation" data-news-year="2026" data-news-month="9" data-news-order="2"><time class="news-date" datetime="2026-09">Sep 2026</time><p>I will be presenting a poster on <a href="#mv-ivf">MV-IVF</a> at the <a href="https://vecdb-ws.github.io/vldb2026/papers.html" target="_blank" rel="noopener noreferrer">VecDB 2026 workshop</a> in Boston.</p></li></ul>
   <details class="news-history">
@@ -79,12 +112,12 @@
     <div class="news-archive" role="region" aria-labelledby="earlier-news-label" tabindex="0"><ul><li id="news-ebay-summer-internship" data-news-year="2026" data-news-month="6" data-news-order="3"><time class="news-date" datetime="2026-06">Jun 2026</time><p>Starting a summer internship at eBay, San Jose.</p></li><li id="news-ufo-trees-nominee" data-news-year="2026" data-news-month="2" data-news-order="4"><time class="news-date" datetime="2026-02">Feb 2026</time><p>The <a href="#ufo-trees">UFO Trees paper</a> was selected as a Best Paper Nominee at PPoPP 2026.</p></li><li id="news-spaa-clustering-tutorial" data-news-year="2025" data-news-month="7" data-news-order="5"><time class="news-date" datetime="2025-07">Jul 2025</time><p>I will be co-presenting a tutorial on parallel clustering at SPAA 2025 in Portland.</p></li><li id="news-algoparc-workshop" data-news-year="2025" data-news-month="3" data-news-order="7"><time class="news-date" datetime="2025-03">Mar 2025</time><p>Invited to attend the <a href="https://algoparc.ics.hawaii.edu/workshop/2025/index.html" target="_blank" rel="noopener noreferrer">3rd AlgoPARC workshop on Parallel Algorithms and Data Structures</a> at the University of Hawaiʻi at Mānoa.</p></li><li id="news-brown-theory-seminar" data-news-year="2025" data-news-month="2" data-news-order="6"><time class="news-date" datetime="2025-02">Feb 2025</time><p>I will be presenting the <a href="#parsld">ParSLD work</a> at the <a href="https://theoryseminar.cs.brown.edu/Spring2025.html" target="_blank" rel="noopener noreferrer">Brown Theory Seminar</a>.</p></li><li id="news-icerm-graph-algorithms" data-news-year="2025" data-news-month="2" data-news-order="8"><time class="news-date" datetime="2025-02">Feb 2025</time><p>Invited to attend the <a href="https://icerm.brown.edu/program/hot_topics_workshop/htw-25-ftpga#section-2" target="_blank" rel="noopener noreferrer">ICERM workshop on Fusing Theory and Practice of Graph Algorithms</a> at Brown University.</p></li></ul></div>
   </details>
 </aside>
-    </section>
+      </section>
+    </div>
 
     <section class="research" id="publications" aria-labelledby="publications-title">
-      <svg class="curve research-curve" viewBox="0 0 1440 86" preserveAspectRatio="none" aria-hidden="true"><path class="curve-mint" d="M0 24 C320 92 650 -10 1010 28 C1190 55 1330 52 1440 20 L1440 86 L0 86 Z"/><path class="curve-pub" d="M0 54 C350 100 720 16 1060 50 C1230 76 1350 78 1440 42 L1440 86 L0 86 Z"/></svg>
-      <div class="shell research-inner">
-        <div class="publications-heading"><h2 id="publications-title">Publications<span aria-hidden="true">.</span></h2><a href="https://scholar.google.com/citations?user=JzSyIlcAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a></div>
+      <div class="shell">
+        <h2 class="publications-heading" id="publications-title">Publications<span aria-hidden="true">.</span></h2>
         <div class="publication-views" role="group" aria-label="Publication views" hidden>
           <button type="button" data-publication-view="selected" aria-controls="publication-list" aria-pressed="false">Selected Works</button>
           <button type="button" data-publication-view="all" aria-controls="publication-list" aria-pressed="true">All Papers</button>
